@@ -14,5 +14,5 @@ namespace IoTDeviceMonitor
 
             File.AppendAllText("logs.txt", logMessage);
         }
-    }
+    } 
 }
