@@ -26,5 +26,21 @@ namespace IoTDeviceMonitor
                 Console.WriteLine(device);
             }
         }
+        // Linear search algorithm to find a device by its ID
+        public Device? SearchDevice(int deviceId)
+        {
+            // Check each device in the list
+            foreach (Device device in devices)
+            {
+                // Check whether the device ID matches
+                if (device.DeviceId == deviceId)
+                {
+                    return device;
+                }
+            }
+
+            // Return null if the device is not found
+            return null;
+        }
     }
 }
