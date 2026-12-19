@@ -8,15 +8,26 @@ Device d1 =
         1,
         "Router01",
         "192.168.1.1",
-        "Online");
+        DeviceStatus.Online);
 
 manager.AddDevice(d1);
 // Add more devices to test the sorting algorithm
 manager.AddDevice(new Device(
-    2, "Switch01", "192.168.1.2", "Online"));
+    2, "Switch01", "192.168.1.2", DeviceStatus.Online));
 
 manager.AddDevice(new Device(
-    3, "AccessPoint01", "192.168.1.3", "Offline"));
+    3, "AccessPoint01", "192.168.1.3", DeviceStatus.Offline));
+
+// Test validation: an invalid IP must be rejected with a clear message
+try
+{
+    manager.AddDevice(new Device(
+        4, "BadDevice", "192.168.1", DeviceStatus.Online));
+}
+catch (InvalidDeviceDataException ex)
+{
+    Console.WriteLine($"Rejected: {ex.Message}");
+}
 
 // Sort all devices alphabetically by name
 manager.SortDevices();

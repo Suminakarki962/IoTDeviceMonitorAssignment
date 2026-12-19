@@ -1,5 +1,4 @@
-﻿
-namespace IoTDeviceMonitor
+﻿namespace IoTDeviceMonitor
 {
     /// <summary>
     /// Child class that inherits Device.
@@ -7,11 +6,13 @@ namespace IoTDeviceMonitor
     /// </summary>
     public class NetworkDevice : Device, IDisplayable
     {
+        // Parameter order now matches the Device constructor (id, name, ip, status)
+        // so the two values can no longer be swapped by mistake.
         public NetworkDevice(
             int id,
             string name,
-            string status,
-            string ipAddress)
+            string ipAddress,
+            DeviceStatus status)
             : base(id, name, ipAddress, status)
         {
         }
