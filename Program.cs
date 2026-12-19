@@ -11,7 +11,18 @@ Device d1 =
         "Online");
 
 manager.AddDevice(d1);
+// Add more devices to test the sorting algorithm
+manager.AddDevice(new Device(
+    2, "Switch01", "192.168.1.2", "Online"));
 
+manager.AddDevice(new Device(
+    3, "AccessPoint01", "192.168.1.3", "Offline"));
+
+// Sort all devices alphabetically by name
+manager.SortDevices();
+
+// Display the sorted device list
+Console.WriteLine("Devices sorted by name:");
 manager.ViewDevices();
 // Search for a device using its ID
 Console.WriteLine("\nSearching for Device ID 1...");

@@ -42,5 +42,30 @@ namespace IoTDeviceMonitor
             // Return null if the device is not found
             return null;
         }
+        // Bubble Sort algorithm to sort devices by name
+        public void SortDevices()
+        {
+            // Compare devices one by one
+            for (int i = 0; i < devices.Count - 1; i++)
+            {
+                for (int j = 0; j < devices.Count - i - 1; j++)
+                {
+                    // Check if device names are in the wrong order
+                    if (string.Compare(
+                        devices[j].DeviceName,
+                        devices[j + 1].DeviceName,
+                        StringComparison.OrdinalIgnoreCase) > 0)
+                    {
+                        // Swap the two devices
+                        Device temp = devices[j];
+                        devices[j] = devices[j + 1];
+                        devices[j + 1] = temp;
+                    }
+                }
+            }
+
+            // Record sorting activity in the log file
+            Logger.WriteLog("Devices sorted by name");
+        }
     }
 }
