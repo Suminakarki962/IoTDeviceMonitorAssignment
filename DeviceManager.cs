@@ -12,10 +12,54 @@ namespace IoTDeviceMonitor
         // Add device into collection
         public void AddDevice(Device device)
         {
+            // Check every existing device for duplicate ID, name or IP
+            foreach (Device existing in devices)
+            {
+                if (existing.DeviceId == device.DeviceId)
+                {
+                    throw new DuplicateDeviceException(
+                        $"A device with ID {device.DeviceId} already exists.");
+                }
+
+                if (string.Equals(existing.DeviceName, device.DeviceName,
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new DuplicateDeviceException(
+                        $"A device with name '{device.DeviceName}' already exists.");
+                }
+
+                if (existing.IpAddress == device.IpAddress)
+                {
+                    throw new DuplicateDeviceException(
+                        $"A device with IP address {device.IpAddress} already exists.");
+                }
+            }
+
             devices.Add(device);
 
             Logger.WriteLog(
                 $"Added: {device.DeviceName}");
+        }
+
+        // Change the status of a device using its ID
+        public void UpdateStatus(int deviceId, DeviceStatus newStatus)
+        {
+            Device? device = SearchDevice(deviceId);
+
+            // Stop if the device does not exist
+            if (device == null)
+            {
+                throw new DeviceNotFoundException(
+                    $"No device found with ID {deviceId}.");
+            }
+
+            DeviceStatus oldStatus = device.Status;
+
+            device.ChangeStatus(newStatus);
+
+            // Record the change in the log file
+            Logger.WriteLog(
+                $"Status changed: {device.DeviceName} {oldStatus} -> {newStatus}");
         }
 
         // Display all devices
