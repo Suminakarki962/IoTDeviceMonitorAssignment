@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace IoTDeviceMonitor
 {
     // Stores device information
     public class Device
     {
-        // Private setters: values are validated once in the constructor
-        // and cannot be changed to something invalid later (encapsulation).
+        // Values can only be set inside this class
         public int DeviceId { get; private set; }
 
         public string DeviceName { get; private set; }
@@ -17,25 +17,28 @@ namespace IoTDeviceMonitor
 
         public DeviceStatus Status { get; private set; }
 
-        // Constructor - validates every value before the object is created
-        public Device(int id,
-                      string name,
-                      string ip,
+        // Constructor - checks the data before creating the device
+        // [JsonConstructor] lets the JSON loader use this constructor,
+        // so loaded data is also checked. Parameter names match the property names.
+        [JsonConstructor]
+        public Device(int deviceId,
+                      string deviceName,
+                      string ipAddress,
                       DeviceStatus status)
         {
-            DeviceId = Validator.ValidateId(id);
-            DeviceName = Validator.ValidateName(name);
-            IpAddress = Validator.ValidateIp(ip);
+            DeviceId = Validator.ValidateId(deviceId);
+            DeviceName = Validator.ValidateName(deviceName);
+            IpAddress = Validator.ValidateIp(ipAddress);
             Status = status;
         }
 
-        // The only way to change the status from outside the class
+        // Change the status of the device
         public void ChangeStatus(DeviceStatus newStatus)
         {
             Status = newStatus;
         }
 
-        // Display device information in readable format
+        // Show device information in readable format
         public override string ToString()
         {
             return $"ID: {DeviceId} | Name: {DeviceName} | IP: {IpAddress} | Status: {Status}";

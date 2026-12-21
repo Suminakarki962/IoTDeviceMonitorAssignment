@@ -62,6 +62,37 @@ namespace IoTDeviceMonitor
                 $"Status changed: {device.DeviceName} {oldStatus} -> {newStatus}");
         }
 
+        // Save all devices to a JSON file
+        public void SaveDevices(string path = "devices.json")
+        {
+            JsonStorage.SaveDevices(devices, path);
+
+            Logger.WriteLog($"Saved {devices.Count} devices to {path}");
+        }
+
+        // Load devices from a JSON file and add them to the list
+        public void LoadDevices(string path = "devices.json")
+        {
+            List<Device> loaded = JsonStorage.LoadDevices(path);
+            int count = 0;
+
+            foreach (Device device in loaded)
+            {
+                try
+                {
+                    // AddDevice also checks for duplicates
+                    AddDevice(device);
+                    count++;
+                }
+                catch (DuplicateDeviceException ex)
+                {
+                    Logger.WriteLog($"Skipped duplicate while loading: {ex.Message}");
+                }
+            }
+
+            Logger.WriteLog($"Loaded {count} devices from {path}");
+        }
+
         // Display all devices
         public void ViewDevices()
         {

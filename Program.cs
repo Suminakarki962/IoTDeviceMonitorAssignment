@@ -1,104 +1,71 @@
 ﻿using IoTDeviceMonitor;
 
+// ---------- Test 1: save devices to a JSON file ----------
 DeviceManager manager =
     new DeviceManager();
 
-Device d1 =
-    new Device(
-        1,
-        "Router01",
-        "192.168.1.1",
-        DeviceStatus.Online);
-
-manager.AddDevice(d1);
-// Add more devices to test sorting
 manager.AddDevice(new Device(
-    2, "Switch01", "192.168.1.2", DeviceStatus.Online));
+    1, "Router01", "192.168.1.1", DeviceStatus.Online));
+
+manager.AddDevice(new Device(
+    2, "Switch01", "192.168.1.2", DeviceStatus.Maintenance));
 
 manager.AddDevice(new Device(
     3, "AccessPoint01", "192.168.1.3", DeviceStatus.Offline));
 
-// Try to add a device with a wrong IP (should be rejected)
-try
-{
-    manager.AddDevice(new Device(
-        4, "BadDevice", "192.168.1", DeviceStatus.Online));
-}
-catch (InvalidDeviceDataException ex)
-{
-    Console.WriteLine($"Rejected: {ex.Message}");
-}
+manager.SaveDevices("devices.json");
+Console.WriteLine("Saved 3 devices to devices.json");
 
-// Try to add devices with duplicate data (all should be rejected)
-Console.WriteLine("\nTesting duplicate prevention...");
+// ---------- Test 2: load devices into a new manager ----------
+Console.WriteLine("\nLoading devices from devices.json...");
 
-try
-{
-    // Same ID as Router01
-    manager.AddDevice(new Device(
-        1, "Router02", "192.168.1.10", DeviceStatus.Online));
-}
-catch (DuplicateDeviceException ex)
-{
-    Console.WriteLine($"Rejected: {ex.Message}");
-}
+DeviceManager loadedManager =
+    new DeviceManager();
 
-try
-{
-    // Same name as Switch01 (different case)
-    manager.AddDevice(new Device(
-        5, "switch01", "192.168.1.11", DeviceStatus.Online));
-}
-catch (DuplicateDeviceException ex)
-{
-    Console.WriteLine($"Rejected: {ex.Message}");
-}
+loadedManager.LoadDevices("devices.json");
+loadedManager.ViewDevices();
+
+// ---------- Test 3: file does not exist ----------
+Console.WriteLine("\nLoading from a missing file...");
+
+DeviceManager emptyManager =
+    new DeviceManager();
+
+emptyManager.LoadDevices("missing_file.json");
+Console.WriteLine("No error. Started with an empty list.");
+
+// ---------- Test 4: file has broken JSON ----------
+Console.WriteLine("\nLoading from a broken file...");
+
+File.WriteAllText("broken.json", "{ this is not valid json");
 
 try
 {
-    // Same IP as AccessPoint01
-    manager.AddDevice(new Device(
-        6, "Camera01", "192.168.1.3", DeviceStatus.Online));
+    DeviceManager brokenManager =
+        new DeviceManager();
+
+    brokenManager.LoadDevices("broken.json");
 }
-catch (DuplicateDeviceException ex)
+catch (DataStorageException ex)
 {
-    Console.WriteLine($"Rejected: {ex.Message}");
+    Console.WriteLine($"Error: {ex.Message}");
 }
 
-// Test status update
-Console.WriteLine("\nUpdating status of Device ID 2 to Maintenance...");
-manager.UpdateStatus(2, DeviceStatus.Maintenance);
+// ---------- Test 5: valid JSON but wrong device data (bad IP) ----------
+Console.WriteLine("\nLoading a file with a wrong IP address...");
 
-// Try to update a device that does not exist
+File.WriteAllText("bad_ip.json",
+    "[{ \"DeviceId\": 1, \"DeviceName\": \"Router01\", " +
+    "\"IpAddress\": \"999.1.1.1\", \"Status\": \"Online\" }]");
+
 try
 {
-    manager.UpdateStatus(99, DeviceStatus.Offline);
+    DeviceManager badIpManager =
+        new DeviceManager();
+
+    badIpManager.LoadDevices("bad_ip.json");
 }
-catch (DeviceNotFoundException ex)
+catch (DataStorageException ex)
 {
-    Console.WriteLine($"Rejected: {ex.Message}");
-}
-
-// Sort devices by name
-manager.SortDevices();
-
-// Show the sorted devices
-Console.WriteLine("\nDevices sorted by name:");
-manager.ViewDevices();
-
-// Search for a device using its ID
-Console.WriteLine("\nSearching for Device ID 1...");
-
-// Call the linear search method
-Device? foundDevice = manager.SearchDevice(1);
-
-// Show the search result
-if (foundDevice != null)
-{
-    Console.WriteLine("Device Found:");
-    Console.WriteLine(foundDevice);
-}
-else
-{
-    Console.WriteLine("Device Not Found.");
+    Console.WriteLine($"Error: {ex.Message}");
 }
