@@ -96,6 +96,12 @@ namespace IoTDeviceMonitor
         // Display all devices
         public void ViewDevices()
         {
+            if (devices.Count == 0)
+            {
+                Console.WriteLine("No devices to show.");
+                return;
+            }
+
             foreach (var device in devices)
             {
                 Console.WriteLine(device);
