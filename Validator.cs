@@ -72,5 +72,24 @@
 
             return ip.Trim();
         }
+        // Text such as sensor type or resolution must not be empty or too long
+        public static string ValidateText(string? value, string fieldName)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new InvalidDeviceDataException(
+                    $"{fieldName} cannot be empty.");
+            }
+
+            string trimmed = value.Trim();
+
+            if (trimmed.Length > 30)
+            {
+                throw new InvalidDeviceDataException(
+                    $"{fieldName} cannot be longer than 30 characters.");
+            }
+
+            return trimmed;
+        }
     }
 }

@@ -1,13 +1,8 @@
 ﻿namespace IoTDeviceMonitor
 {
-    /// <summary>
-    /// Child class that inherits Device.
-    /// Demonstrates inheritance and interface implementation.
-    /// </summary>
+    // Child class that inherits Device
     public class NetworkDevice : Device, IDisplayable
     {
-        // Parameter order now matches the Device constructor (id, name, ip, status)
-        // so the two values can no longer be swapped by mistake.
         public NetworkDevice(
             int id,
             string name,
@@ -17,13 +12,15 @@
         {
         }
 
+        // Override: this device type is "Network"
+        public override string GetDeviceType()
+        {
+            return "Network";
+        }
+
         public void DisplayInfo()
         {
-            Console.WriteLine(
-                $"ID: {DeviceId} | " +
-                $"Name: {DeviceName} | " +
-                $"IP: {IpAddress} | " +
-                $"Status: {Status}");
+            Console.WriteLine(ToString());
         }
     }
 }

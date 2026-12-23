@@ -38,10 +38,32 @@ namespace IoTDeviceMonitor
             Status = newStatus;
         }
 
+        // Child classes can change this to show their own type name
+        public virtual string GetDeviceType()
+        {
+            return "Device";
+        }
+
+        // Child classes can change this to add their own extra details
+        public virtual string GetExtraInfo()
+        {
+            return "";
+        }
+
         // Show device information in readable format
         public override string ToString()
         {
-            return $"ID: {DeviceId} | Name: {DeviceName} | IP: {IpAddress} | Status: {Status}";
+            string text =
+                $"[{GetDeviceType()}] ID: {DeviceId} | Name: {DeviceName} | IP: {IpAddress} | Status: {Status}";
+
+            string extra = GetExtraInfo();
+
+            if (extra != "")
+            {
+                text += " | " + extra;
+            }
+
+            return text;
         }
     }
 }
