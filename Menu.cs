@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 
 namespace IoTDeviceMonitor
 {
@@ -77,6 +78,8 @@ namespace IoTDeviceMonitor
         {
             try
             {
+                int type = ReadDeviceType();
+
                 int id = ReadInt("Enter device ID: ");
 
                 Console.Write("Enter device name: ");
@@ -87,8 +90,29 @@ namespace IoTDeviceMonitor
 
                 DeviceStatus status = ReadStatus();
 
-                // The Device constructor validates the data
-                NetworkDevice device = new NetworkDevice(id, name!, ip!, status);
+                // Create the correct device type (the constructor validates the data)
+                Device device;
+
+                if (type == 1)
+                {
+                    device = new NetworkDevice(id, name!, ip!, status);
+                }
+                else if (type == 2)
+                {
+                    Console.Write("Enter sensor type (e.g. Temperature): ");
+                    string? sensorType = Console.ReadLine();
+
+                    double reading = ReadDouble("Enter current reading (e.g. 25.5): ");
+
+                    device = new Sensor(id, name!, ip!, status, sensorType!, reading);
+                }
+                else
+                {
+                    Console.Write("Enter resolution (e.g. 1080p): ");
+                    string? resolution = Console.ReadLine();
+
+                    device = new Camera(id, name!, ip!, status, resolution!);
+                }
 
                 manager.AddDevice(device);
                 Console.WriteLine("Device added successfully.");
@@ -196,7 +220,58 @@ namespace IoTDeviceMonitor
                 Console.WriteLine("Please enter a valid number.");
             }
         }
+        // Keep asking until the user enters a valid decimal number
+        private double ReadDouble(string message)
+        {
+            while (true)
+            {
+                Console.Write(message);
+                string? input = Console.ReadLine();
 
+                // Stop the program if input is closed
+                if (input == null)
+                {
+                    Environment.Exit(0);
+                }
+
+                if (double.TryParse(input, NumberStyles.Float,
+                    CultureInfo.InvariantCulture, out double number))
+                {
+                    return number;
+                }
+
+                Console.WriteLine("Please enter a valid number (example: 25.5).");
+            }
+        }
+        // Let the user pick the device type from a numbered list
+        private int ReadDeviceType()
+        {
+            while (true)
+            {
+                Console.WriteLine("Select device type: 1. Network  2. Sensor  3. Camera");
+                Console.Write("Enter choice: ");
+                string? input = Console.ReadLine();
+
+                // Stop the program if input is closed
+                if (input == null)
+                {
+                    Environment.Exit(0);
+                }
+
+                switch (input.Trim())
+                {
+                    case "1":
+                        return 1;
+                    case "2":
+                        return 2;
+                    case "3":
+                        return 3;
+                    default:
+                        Console.WriteLine("Invalid type. Enter 1, 2 or 3.");
+                        break;
+                }
+            }
+        }
         // Let the user pick a status from a numbered list
         private DeviceStatus ReadStatus()
         {
