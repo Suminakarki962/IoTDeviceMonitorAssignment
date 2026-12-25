@@ -35,6 +35,23 @@
                     "Device name cannot be longer than 50 characters.");
             }
 
+            // Name must have at least one letter (numbers only, like "22", is not allowed)
+            bool hasLetter = false;
+
+            foreach (char c in trimmed)
+            {
+                if (char.IsLetter(c))
+                {
+                    hasLetter = true;
+                }
+            }
+
+            if (!hasLetter)
+            {
+                throw new InvalidDeviceDataException(
+                    "Device name must contain at least one letter (example: Router01).");
+            }
+
             return trimmed;
         }
 

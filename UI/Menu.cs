@@ -80,38 +80,38 @@ namespace IoTDeviceMonitor
             {
                 int type = ReadDeviceType();
 
-                int id = ReadInt("Enter device ID: ");
+                // Each value is checked as soon as it is entered
+                int id = ReadId();
 
-                Console.Write("Enter device name: ");
-                string? name = Console.ReadLine();
+                string name = ReadValidText("Enter device name: ", Validator.ValidateName);
 
-                Console.Write("Enter IP address: ");
-                string? ip = Console.ReadLine();
+                string ip = ReadValidText("Enter IP address: ", Validator.ValidateIp);
 
                 DeviceStatus status = ReadStatus();
 
-                // Create the correct device type (the constructor validates the data)
+                // Create the correct device type
                 Device device;
 
                 if (type == 1)
                 {
-                    device = new NetworkDevice(id, name!, ip!, status);
+                    device = new NetworkDevice(id, name, ip, status);
                 }
                 else if (type == 2)
                 {
-                    Console.Write("Enter sensor type (e.g. Temperature): ");
-                    string? sensorType = Console.ReadLine();
+                    string sensorType = ReadValidText(
+                        "Enter sensor type (e.g. Temperature): ", Validator.ValidateSensorType);
 
                     double reading = ReadDouble("Enter current reading (e.g. 25.5): ");
 
-                    device = new Sensor(id, name!, ip!, status, sensorType!, reading);
+                    device = new Sensor(id, name, ip, status, sensorType, reading);
                 }
                 else
                 {
-                    Console.Write("Enter resolution (e.g. 1080p): ");
-                    string? resolution = Console.ReadLine();
+                    string resolution = ReadValidText(
+                        "Enter resolution (e.g. 1080p): ",
+                        text => Validator.ValidateText(text, "Resolution"));
 
-                    device = new Camera(id, name!, ip!, status, resolution!);
+                    device = new Camera(id, name, ip, status, resolution);
                 }
 
                 manager.AddDevice(device);
@@ -126,7 +126,6 @@ namespace IoTDeviceMonitor
                 Console.WriteLine("Duplicate: " + ex.Message);
             }
         }
-
         private void UpdateStatus()
         {
             try
@@ -197,9 +196,11 @@ namespace IoTDeviceMonitor
                 Console.WriteLine("Load failed: " + ex.Message);
             }
         }
-
-        // Keep asking until the user enters a valid whole number
-        private int ReadInt(string message)
+        
+        
+            
+                    // Keep asking until the text passes the given validation
+        private string ReadValidText(string message, Func<string?, string> validate)
         {
             while (true)
             {
@@ -212,14 +213,35 @@ namespace IoTDeviceMonitor
                     Environment.Exit(0);
                 }
 
-                if (int.TryParse(input, out int number))
+                try
                 {
-                    return number;
+                    return validate(input);
                 }
-
-                Console.WriteLine("Please enter a valid number.");
+                catch (InvalidDeviceDataException ex)
+                {
+                    Console.WriteLine("Invalid data: " + ex.Message);
+                }
             }
         }
+
+        // Keep asking until the ID is a positive number
+        private int ReadId()
+        {
+            while (true)
+            {
+                int id = ReadInt("Enter device ID: ");
+
+                try
+                {
+                    return Validator.ValidateId(id);
+                }
+                catch (InvalidDeviceDataException ex)
+                {
+                    Console.WriteLine("Invalid data: " + ex.Message);
+                }
+            }
+        }
+        
         // Keep asking until the user enters a valid decimal number
         private double ReadDouble(string message)
         {
@@ -301,5 +323,28 @@ namespace IoTDeviceMonitor
                 }
             }
         }
+        // Keep asking until the user enters a valid whole number
+        private int ReadInt(string message)
+        {
+            while (true)
+            {
+                Console.Write(message);
+                string? input = Console.ReadLine();
+
+                // Stop the program if input is closed
+                if (input == null)
+                {
+                    Environment.Exit(0);
+                }
+
+                if (int.TryParse(input, out int number))
+                {
+                    return number;
+                }
+
+                Console.WriteLine("Please enter a valid whole number.");
+            }
+        }
     }
-}
+        }
+    
