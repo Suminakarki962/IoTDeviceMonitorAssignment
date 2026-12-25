@@ -1,4 +1,6 @@
-﻿namespace IoTDeviceMonitor
+﻿using System.Text.Json.Serialization;
+
+namespace IoTDeviceMonitor
 {
     // Sensor is a device that has a sensor type and a reading
     public class Sensor : Device, IDisplayable
@@ -7,14 +9,15 @@
 
         public double Reading { get; private set; }
 
+        [JsonConstructor]
         public Sensor(
-            int id,
-            string name,
+            int deviceId,
+            string deviceName,
             string ipAddress,
             DeviceStatus status,
             string sensorType,
             double reading)
-            : base(id, name, ipAddress, status)
+            : base(deviceId, deviceName, ipAddress, status)
         {
             SensorType = Validator.ValidateText(sensorType, "Sensor type");
             Reading = reading;

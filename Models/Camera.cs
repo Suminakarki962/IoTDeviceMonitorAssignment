@@ -1,17 +1,20 @@
-﻿namespace IoTDeviceMonitor
+﻿using System.Text.Json.Serialization;
+
+namespace IoTDeviceMonitor
 {
     // Camera is a device that has a resolution
     public class Camera : Device, IDisplayable
     {
         public string Resolution { get; private set; }
 
+        [JsonConstructor]
         public Camera(
-            int id,
-            string name,
+            int deviceId,
+            string deviceName,
             string ipAddress,
             DeviceStatus status,
             string resolution)
-            : base(id, name, ipAddress, status)
+            : base(deviceId, deviceName, ipAddress, status)
         {
             Resolution = Validator.ValidateText(resolution, "Resolution");
         }

@@ -1,14 +1,19 @@
-﻿namespace IoTDeviceMonitor
+﻿using System.Text.Json.Serialization;
+
+namespace IoTDeviceMonitor
 {
     // Child class that inherits Device
     public class NetworkDevice : Device, IDisplayable
     {
+        // [JsonConstructor] + parameter names matching the properties
+        // let the JSON loader create this class
+        [JsonConstructor]
         public NetworkDevice(
-            int id,
-            string name,
+            int deviceId,
+            string deviceName,
             string ipAddress,
             DeviceStatus status)
-            : base(id, name, ipAddress, status)
+            : base(deviceId, deviceName, ipAddress, status)
         {
         }
 

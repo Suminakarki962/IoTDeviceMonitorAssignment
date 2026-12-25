@@ -4,8 +4,14 @@ using System.Text;
 using System.Text.Json.Serialization;
 
 namespace IoTDeviceMonitor
+
 {
     // Stores device information
+    // These attributes tell the JSON loader which child class to create
+    [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
+    [JsonDerivedType(typeof(NetworkDevice), "network")]
+    [JsonDerivedType(typeof(Sensor), "sensor")]
+    [JsonDerivedType(typeof(Camera), "camera")]
     public class Device
     {
         // Values can only be set inside this class
