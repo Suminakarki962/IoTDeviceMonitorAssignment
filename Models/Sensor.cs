@@ -19,7 +19,7 @@ namespace IoTDeviceMonitor
             double reading)
             : base(deviceId, deviceName, ipAddress, status)
         {
-            SensorType = Validator.ValidateText(sensorType, "Sensor type");
+            SensorType = Validator.ValidateSensorType(sensorType);
             Reading = reading;
         }
 

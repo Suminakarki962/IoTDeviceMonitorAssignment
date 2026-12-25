@@ -90,6 +90,35 @@
             }
 
             return trimmed;
+
+        }
+        // Sensor type must be words (letters and spaces only), e.g. "Temperature"
+        public static string ValidateSensorType(string? sensorType)
+        {
+            if (string.IsNullOrWhiteSpace(sensorType))
+            {
+                throw new InvalidDeviceDataException(
+                    "Sensor type cannot be empty.");
+            }
+
+            string trimmed = sensorType.Trim();
+
+            if (trimmed.Length > 30)
+            {
+                throw new InvalidDeviceDataException(
+                    "Sensor type cannot be longer than 30 characters.");
+            }
+
+            foreach (char c in trimmed)
+            {
+                if (!char.IsLetter(c) && c != ' ')
+                {
+                    throw new InvalidDeviceDataException(
+                        "Sensor type must contain only letters (example: Temperature).");
+                }
+            }
+
+            return trimmed;
         }
     }
 }
