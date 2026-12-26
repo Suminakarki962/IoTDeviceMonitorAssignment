@@ -29,7 +29,7 @@ namespace IoTDeviceMonitor
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                Logger.WriteLog($"Error saving file: {ex.Message}");
+                Logger.Instance.WriteLog($"Error saving file: {ex.Message}");
                 throw new DataStorageException(
                     $"Could not save devices to '{path}': {ex.Message}");
             }
@@ -41,7 +41,7 @@ namespace IoTDeviceMonitor
             // File does not exist yet (normal on the first run)
             if (!File.Exists(path))
             {
-                Logger.WriteLog($"File '{path}' not found. Starting with empty list.");
+                Logger.Instance.WriteLog($"File '{path}' not found. Starting with empty list.");
                 return new List<Device>();
             }
 
@@ -53,7 +53,7 @@ namespace IoTDeviceMonitor
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                Logger.WriteLog($"Error reading file: {ex.Message}");
+                Logger.Instance.WriteLog($"Error reading file: {ex.Message}");
                 throw new DataStorageException(
                     $"Could not read '{path}': {ex.Message}");
             }
@@ -92,7 +92,7 @@ namespace IoTDeviceMonitor
                     // Backup failed, but we still report the main problem below
                 }
 
-                Logger.WriteLog($"Bad data in '{path}': {ex.Message}");
+                Logger.Instance.WriteLog($"Bad data in '{path}': {ex.Message}");
                 throw new DataStorageException(
                     $"'{path}' has bad data ({ex.Message}). A backup copy was saved as '{backupPath}'.");
             }

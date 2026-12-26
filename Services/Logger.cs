@@ -1,18 +1,42 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace IoTDeviceMonitor
+﻿namespace IoTDeviceMonitor
 {
-    // Logger class for recording important events
-    public static class Logger
+    // Singleton: only one Logger object exists in the whole program
+    public class Logger
     {
-        public static void WriteLog(string message)
-        {
-            string logMessage =
-                $"{DateTime.Now} - {message}\n";
+        // The one and only instance
+        private static readonly Logger instance = new Logger();
 
-            File.AppendAllText("logs.txt", logMessage);
+        private readonly string logPath = "logs.txt";
+
+        private readonly object lockObject = new object();
+
+        // Private constructor: other classes cannot create a new Logger
+        private Logger()
+        {
         }
-    } 
+
+        // Everyone uses Logger.Instance to get the same logger
+        public static Logger Instance
+        {
+            get { return instance; }
+        }
+
+        public void WriteLog(string message)
+        {
+            string logMessage = $"{DateTime.Now} - {message}{Environment.NewLine}";
+
+            try
+            {
+                lock (lockObject)
+                {
+                    File.AppendAllText(logPath, logMessage);
+                }
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                // Logging must never crash the program
+                Console.WriteLine("Warning: could not write to the log file.");
+            }
+        }
+    }
 }

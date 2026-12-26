@@ -37,7 +37,7 @@ namespace IoTDeviceMonitor
 
             devices.Add(device);
 
-            Logger.WriteLog(
+            Logger.Instance.WriteLog(
                 $"Added: {device.DeviceName}");
         }
 
@@ -58,7 +58,7 @@ namespace IoTDeviceMonitor
             device.ChangeStatus(newStatus);
 
             // Record the change in the log file
-            Logger.WriteLog(
+            Logger.Instance.WriteLog(
                 $"Status changed: {device.DeviceName} {oldStatus} -> {newStatus}");
         }
 
@@ -67,7 +67,7 @@ namespace IoTDeviceMonitor
         {
             JsonStorage.SaveDevices(devices, path);
 
-            Logger.WriteLog($"Saved {devices.Count} devices to {path}");
+            Logger.Instance.WriteLog($"Saved {devices.Count} devices to {path}");
         }
 
         // Load devices from a JSON file and add them to the list
@@ -86,11 +86,11 @@ namespace IoTDeviceMonitor
                 }
                 catch (DuplicateDeviceException ex)
                 {
-                    Logger.WriteLog($"Skipped duplicate while loading: {ex.Message}");
+                    Logger.Instance.WriteLog($"Skipped duplicate while loading: {ex.Message}");
                 }
             }
 
-            Logger.WriteLog($"Loaded {count} devices from {path}");
+            Logger.Instance.WriteLog($"Loaded {count} devices from {path}");
         }
 
         // Display all devices
@@ -146,7 +146,7 @@ namespace IoTDeviceMonitor
             }
 
             // Record sorting activity in the log file
-            Logger.WriteLog("Devices sorted by name");
+            Logger.Instance.WriteLog("Devices sorted by name");
         }
     }
 }
