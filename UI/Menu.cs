@@ -78,7 +78,7 @@ namespace IoTDeviceMonitor
         {
             try
             {
-                int type = ReadDeviceType();
+                DeviceType type = ReadDeviceType();
 
                 // Each value is checked as soon as it is entered
                 int id = ReadId();
@@ -89,30 +89,27 @@ namespace IoTDeviceMonitor
 
                 DeviceStatus status = ReadStatus();
 
-                // Create the correct device type
-                Device device;
+                // Extra details for Sensor and Camera
+                string detail = "";
+                double reading = 0;
 
-                if (type == 1)
+                if (type == DeviceType.Sensor)
                 {
-                    device = new NetworkDevice(id, name, ip, status);
-                }
-                else if (type == 2)
-                {
-                    string sensorType = ReadValidText(
+                    detail = ReadValidText(
                         "Enter sensor type (e.g. Temperature): ", Validator.ValidateSensorType);
 
-                    double reading = ReadDouble("Enter current reading (e.g. 25.5): ");
-
-                    device = new Sensor(id, name, ip, status, sensorType, reading);
+                    reading = ReadDouble("Enter current reading (e.g. 25.5): ");
                 }
-                else
+                else if (type == DeviceType.Camera)
                 {
-                    string resolution = ReadValidText(
+                    detail = ReadValidText(
                         "Enter resolution (e.g. 1080p): ",
                         text => Validator.ValidateText(text, "Resolution"));
-
-                    device = new Camera(id, name, ip, status, resolution);
                 }
+
+                // The factory creates the correct device class
+                Device device = DeviceFactory.CreateDevice(
+                    type, id, name, ip, status, detail, reading);
 
                 manager.AddDevice(device);
                 Console.WriteLine("Device added successfully.");
@@ -289,7 +286,7 @@ namespace IoTDeviceMonitor
         }
 
         // Let the user pick the device type from a numbered list
-        private int ReadDeviceType()
+        private DeviceType ReadDeviceType()
         {
             while (true)
             {
@@ -306,11 +303,11 @@ namespace IoTDeviceMonitor
                 switch (input.Trim())
                 {
                     case "1":
-                        return 1;
+                        return DeviceType.Network;
                     case "2":
-                        return 2;
+                        return DeviceType.Sensor;
                     case "3":
-                        return 3;
+                        return DeviceType.Camera;
                     default:
                         Console.WriteLine("Invalid type. Enter 1, 2 or 3.");
                         break;
