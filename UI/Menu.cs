@@ -48,12 +48,15 @@ namespace IoTDeviceMonitor
                     case "7":
                         LoadDevices();
                         break;
+                    case "8":
+                        ExportReport();
+                        break;
                     case "0":
                         running = false;
                         Console.WriteLine("Goodbye!");
                         break;
                     default:
-                        Console.WriteLine("Invalid choice. Please enter a number from 0 to 7.");
+                        Console.WriteLine("Invalid choice. Please enter a number from 0 to 8.");
                         break;
                 }
             }
@@ -70,6 +73,7 @@ namespace IoTDeviceMonitor
             Console.WriteLine("5. Sort devices by name");
             Console.WriteLine("6. Save devices to file");
             Console.WriteLine("7. Load devices from file");
+            Console.WriteLine("8. Export report (CSV)");
             Console.WriteLine("0. Exit");
             Console.Write("Enter your choice: ");
         }
@@ -192,6 +196,24 @@ namespace IoTDeviceMonitor
             catch (DataStorageException ex)
             {
                 Console.WriteLine("Load failed: " + ex.Message);
+            }
+        }
+        private void ExportReport()
+        {
+            if (manager.DeviceCount == 0)
+            {
+                Console.WriteLine("No devices to export.");
+                return;
+            }
+
+            try
+            {
+                manager.ExportReport();
+                Console.WriteLine("Report saved to report.csv");
+            }
+            catch (DataStorageException ex)
+            {
+                Console.WriteLine("Export failed: " + ex.Message);
             }
         }
 
