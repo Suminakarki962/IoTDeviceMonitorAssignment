@@ -9,6 +9,11 @@ namespace IoTDeviceMonitor
         private List<Device> devices =
             new List<Device>();
 
+        // Number of devices currently stored
+        public int DeviceCount
+        {
+            get { return devices.Count; }
+        }
         // Add device into collection
         public void AddDevice(Device device)
         {
@@ -91,6 +96,13 @@ namespace IoTDeviceMonitor
             }
 
             Logger.Instance.WriteLog($"Loaded {count} devices from {path}");
+        }
+        // Write a CSV report of all devices
+        public void ExportReport(string path = "report.csv")
+        {
+            ReportWriter.ExportToCsv(devices, path);
+
+            Logger.Instance.WriteLog($"Exported report with {devices.Count} devices to {path}");
         }
 
         // Display all devices
