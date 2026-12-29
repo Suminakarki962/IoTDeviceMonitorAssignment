@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../IoTDeviceMonitor.Tests/IoTDeviceMonitor.Tests.csproj" Id="50fec3cb-e806-41bc-a4d2-804ace43c41b" />
   <Project Path="IoTDeviceMonitor.csproj" />
 </Solution>

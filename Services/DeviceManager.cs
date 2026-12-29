@@ -9,6 +9,12 @@ namespace IoTDeviceMonitor
         private List<Device> devices =
             new List<Device>();
 
+        // Read-only view of all devices (used by unit tests)
+        public IReadOnlyList<Device> Devices
+        {
+            get { return devices; }
+        }
+
         // Number of devices currently stored
         public int DeviceCount
         {
