@@ -73,7 +73,7 @@
         <mxCell id="c25" parent="c23" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1B1F24;fontColor=#000000;fontSize=14;" value="" vertex="1">
           <mxGeometry height="8" width="302" y="68" as="geometry" />
         </mxCell>
-        <mxCell id="c26" parent="c23" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ ValidateId(id) : void&lt;br&gt;+ ValidateName(name) : string&lt;br&gt;+ ValidateIp(ip) : string&lt;br&gt;+ ValidateText(value, fieldName) : string&lt;br&gt;+ ValidateSensorType(value) : string" vertex="1">
+        <mxCell id="c26" parent="c23" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ ValidateId(id) : int&lt;br&gt;+ ValidateName(name) : string&lt;br&gt;+ ValidateIp(ip) : string&lt;br&gt;+ ValidateText(value, fieldName) : string&lt;br&gt;+ ValidateSensorType(value) : string" vertex="1">
           <mxGeometry height="96" width="302" y="76" as="geometry" />
         </mxCell>
         <mxCell id="c27" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;startSize=26;horizontal=1;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#F0F0F0;strokeColor=#1B1F24;fontColor=#000000;strokeWidth=2;fontSize=14;" value="&lt;b&gt;NetworkDevice&lt;/b&gt;" vertex="1">
@@ -168,7 +168,7 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="c3" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;startSize=26;horizontal=1;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#F0F0F0;strokeColor=#1B1F24;fontColor=#000000;strokeWidth=2;fontSize=14;" value="&lt;b&gt;Menu&lt;/b&gt;" vertex="1">
-          <mxGeometry height="208" width="194" x="20" y="40" as="geometry" />
+          <mxGeometry height="228" width="194" x="20" y="40" as="geometry" />
         </mxCell>
         <mxCell id="c4" parent="c3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="- manager : DeviceManager" vertex="1">
           <mxGeometry height="24" width="194" y="26" as="geometry" />
@@ -176,8 +176,8 @@
         <mxCell id="c5" parent="c3" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1B1F24;fontColor=#000000;fontSize=14;" value="" vertex="1">
           <mxGeometry height="8" width="194" y="50" as="geometry" />
         </mxCell>
-        <mxCell id="c6" parent="c3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ Run() : void&lt;br&gt;- AddDevice() : void&lt;br&gt;- UpdateStatus() : void&lt;br&gt;- SearchDevice() : void&lt;br&gt;- SortDevices() : void&lt;br&gt;- SaveDevices() : void&lt;br&gt;- LoadDevices() : void&lt;br&gt;- ExportReport() : void" vertex="1">
-          <mxGeometry height="150" width="194" y="58" as="geometry" />
+        <mxCell id="c6" parent="c3" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ Run() : void&lt;br&gt;- AddDevice() : void&lt;br&gt;- UpdateStatus() : void&amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp; &amp;nbsp;- ShowMenu() : void&lt;br&gt;- SearchDevice() : void&lt;br&gt;- SortDevices() : void&lt;br&gt;- SaveDevices() : void&lt;br&gt;- LoadDevices() : void&lt;br&gt;- ExportReport() : void" vertex="1">
+          <mxGeometry height="170" width="194" y="58" as="geometry" />
         </mxCell>
         <mxCell id="8vJGk53ZjVifllB11ri0-3" edge="1" parent="1" source="c7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;libavoidRouting=1;libavoidLanes=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;strokeColor=#1B1F24;strokeWidth=2;fontSize=12;fontColor=#000000;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=block;endFill=1;endSize=8;">
           <mxGeometry relative="1" as="geometry">
@@ -196,7 +196,7 @@
         <mxCell id="c9" parent="c7" style="line;strokeWidth=2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#1B1F24;fontColor=#000000;fontSize=14;" value="" vertex="1">
           <mxGeometry height="8" width="248" y="86" as="geometry" />
         </mxCell>
-        <mxCell id="c10" parent="c7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ AddDevice(device) : void&lt;br&gt;+ UpdateStatus(id, status) : void&lt;br&gt;+ ViewDevices() : void&lt;br&gt;+ SearchDevice(keyword) : void&lt;br&gt;+ SortDevices() : void&lt;br&gt;+ SaveDevices(path) : void&lt;br&gt;+ LoadDevices(path) : void&lt;br&gt;+ ExportReport(path) : void" vertex="1">
+        <mxCell id="c10" parent="c7" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;html=1;whiteSpace=wrap;fontColor=#000000;fontSize=14;" value="+ AddDevice(device) : void&lt;br&gt;+ UpdateStatus(id, status) : void&lt;br&gt;+ ViewDevices() : void&lt;br&gt;+ SearchDevice(deviceId) : Device&lt;br&gt;+ SortDevices() : void&lt;br&gt;+ SaveDevices(path) : void&lt;br&gt;+ LoadDevices(path) : void&lt;br&gt;+ ExportReport(path) : void" vertex="1">
           <mxGeometry height="150" width="248" y="94" as="geometry" />
         </mxCell>
         <mxCell id="c11" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;startSize=26;horizontal=1;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#F0F0F0;strokeColor=#1B1F24;fontColor=#000000;strokeWidth=2;fontSize=14;" value="&lt;b&gt;Device&lt;/b&gt;" vertex="1">
